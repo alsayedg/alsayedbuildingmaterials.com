@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#202823">
+  <meta name="theme-color" content="#173042">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <meta name="author" content="Al-Sayed Building Materials">
   <meta name="format-detection" content="telephone=no">
@@ -29,15 +29,15 @@
   <script>try{if(localStorage.getItem("alsayed-theme")==="dark")document.documentElement.classList.add("dark-mode")}catch(e){}</script>
 
   <style>
-    :root{--ink:#202823;--head:#202823;--olive:#59664F;--beige:#F5F2EB;--bronze:#A8794F;--paper:#FFFEFA;--charcoal:#303B34;--muted:#6A7066;--line:#E5E1D8;--card:#fff;--hdr:rgba(255,254,250,.96);--green:#23834B;--max:1200px;--shadow:0 18px 50px rgba(32,40,35,.10);--tap:48px}
-    html.dark-mode{color-scheme:dark;--ink:#101713;--head:#EDF1E9;--olive:#A2B091;--beige:#202923;--paper:#171D19;--charcoal:#E4E9E1;--muted:#AAB4A8;--line:#39443B;--card:#252F28;--hdr:rgba(23,29,25,.96);--shadow:0 18px 50px rgba(0,0,0,.28)}
+    :root{--ink:#173042;--head:#173042;--olive:#38566B;--beige:#F3EADB;--sand:#E8D7BD;--bronze:#A8401F;--cta:#B84A25;--cta-d:#9A3E1E;--paper:#F8F7F3;--charcoal:#24313A;--muted:#4F5C64;--line:#DADDDA;--card:#fff;--hdr:rgba(255,255,255,.97);--green:#198754;--max:1200px;--shadow:0 18px 50px rgba(23,48,66,.12);--tap:48px}
+    html.dark-mode{color-scheme:dark;--ink:#0C1923;--head:#EAF1F5;--olive:#9DB6C6;--beige:#152B3B;--sand:#27465B;--bronze:#EE8A63;--paper:#0F1E2A;--charcoal:#DDE6EB;--muted:#A9B8C1;--line:#2B4254;--card:#18303F;--hdr:rgba(15,30,42,.96);--shadow:0 18px 50px rgba(0,0,0,.35)}
     *{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth;scroll-padding-top:100px}
     body{font-family:"DM Sans",sans-serif;color:var(--charcoal);background:var(--paper);line-height:1.7;overflow-x:hidden}
     img{display:block;max-width:100%}
     a{color:inherit;text-decoration:none}
     button,input,select,textarea{font:inherit}
-    a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #C69A70;outline-offset:3px}
+    a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #E0714A;outline-offset:3px}
     .container{width:min(92%,var(--max));margin-inline:auto}
     .ic{width:20px;height:20px;fill:currentColor;flex:none}
     .section{padding:88px 0}
@@ -50,7 +50,7 @@
     /* Top bar + header (same as home) */
     .topbar{background:var(--ink);color:#E8E7DF;font-size:.76rem}
     .topbar-inner{min-height:38px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-    .topbar a{color:#E6C9A9}
+    .topbar a{color:#F2C3AD}
     .site-header{position:sticky;top:0;z-index:1000;background:var(--hdr);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
     .header-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
     .brand{display:flex;align-items:center;gap:11px;min-width:230px}
@@ -70,18 +70,18 @@
     .crumbs span{margin:0 6px}
 
     /* Hero */
-    .hero{position:relative;min-height:560px;margin-top:16px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(24,34,28,.92) 0%,rgba(24,34,28,.76) 50%,rgba(24,34,28,.35) 100%),url("/brickback.webp") center/cover no-repeat #18221C;color:#fff}
+    .hero{position:relative;min-height:560px;margin-top:16px;display:flex;align-items:center;background:linear-gradient(90deg,rgba(23,48,66,.92) 0%,rgba(23,48,66,.76) 50%,rgba(23,48,66,.35) 100%),url("/brickback.webp") center/cover no-repeat #173042;color:#fff}
     .hero-content{max-width:760px;padding:90px 0 100px}
-    .hero .eyebrow{color:#D9B38D}
+    .hero .eyebrow{color:#F2C3AD}
     .hero h1{font-family:Manrope,sans-serif;font-size:clamp(2.5rem,6vw,4.7rem);line-height:1.05;letter-spacing:-.055em;font-weight:800;margin-bottom:22px}
-    .hero h1 span{display:block;color:#D6B18B}
-    .hero-copy{max-width:610px;color:#E6E8E1;font-size:1.02rem;margin-bottom:6px}
+    .hero h1 span{display:block;color:#F2C3AD}
+    .hero-copy{max-width:610px;color:#DCE7ED;font-size:1.02rem;margin-bottom:6px}
     .hero-actions{display:flex;gap:12px;flex-wrap:wrap}
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:var(--tap);padding:12px 21px;font-size:.8rem;font-weight:700;border:0;cursor:pointer;transition:transform .2s,background .2s,border-color .2s}
     .btn:hover{transform:translateY(-2px)}
-    .btn-bronze{background:var(--bronze);color:#fff}.btn-bronze:hover{background:#8E603C}
-    .btn-light{background:#FFFEFA;color:#202823;border:1px solid #FFFEFA}.btn-light:hover{background:#E9E2D6}
-    .btn-outline-light{border:1px solid rgba(255,255,255,.55);color:#fff}.btn-outline-light:hover{border-color:#D6B18B;color:#D6B18B}
+    .btn-bronze{background:var(--cta);color:#fff}.btn-bronze:hover{background:var(--cta-d)}
+    .btn-light{background:#FFFEFA;color:#173042;border:1px solid #FFFEFA}.btn-light:hover{background:#E9E2D6}
+    .btn-outline-light{border:1px solid rgba(255,255,255,.55);color:#fff}.btn-outline-light:hover{border-color:#F2C3AD;color:#F2C3AD}
     .hero-note{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.25);display:flex;gap:34px;flex-wrap:wrap}
     .hero-note strong{display:block;font:700 1.5rem Manrope,sans-serif;color:#fff}
     .hero-note span{font-size:.72rem;color:#D5D9D1}
@@ -158,10 +158,10 @@
     /* Share your experience */
     .exp-section{background:var(--ink);color:#F7F5EF}
     .exp-copy h2{font-family:Manrope,sans-serif;font-size:clamp(2rem,4vw,3rem);line-height:1.12;letter-spacing:-.04em;color:#fff;margin-bottom:15px}
-    .exp-copy p{color:#C8CEC4;font-size:.95rem}
+    .exp-copy p{color:#C7D5DB;font-size:.95rem}
     .exp-points{list-style:none;margin-top:22px}
-    .exp-points li{display:flex;gap:10px;align-items:center;margin-bottom:10px;font-size:.86rem;color:#E6E8E1}
-    .exp-points li::before{content:"✓";flex:none;width:24px;height:24px;display:grid;place-items:center;background:rgba(214,177,139,.18);color:#D6B18B;font-weight:800;font-size:.8rem}
+    .exp-points li{display:flex;gap:10px;align-items:center;margin-bottom:10px;font-size:.86rem;color:#DCE7ED}
+    .exp-points li::before{content:"✓";flex:none;width:24px;height:24px;display:grid;place-items:center;background:rgba(242,195,173,.16);color:#F2C3AD;font-weight:800;font-size:.8rem}
     .rate{border:0;margin-bottom:18px}
     .rate legend{font-size:.8rem;font-weight:700;color:var(--head);margin-bottom:6px}
     .stars{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:2px}
@@ -170,25 +170,25 @@
     html.dark-mode .stars label{color:#4A574D}
     .stars input:checked~label,.stars label:hover,.stars label:hover~label{color:#D9A441}
     .stars label:active{transform:scale(1.15)}
-    .stars input:focus-visible+label{outline:3px solid #C69A70;outline-offset:2px}
+    .stars input:focus-visible+label{outline:3px solid #E0714A;outline-offset:2px}
     .rate-text{min-height:1.5em;margin-top:4px;font-size:.82rem;font-weight:700;color:var(--bronze)}
     .rate-text.warn{color:#C0392B}
 
     /* Footer */
-    .site-footer{background:#19211C;color:#CBD1C8;padding:60px 0 22px}
+    .site-footer{background:#0F2230;color:#C7D5DB;padding:60px 0 22px}
     .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:45px}
     .footer-brand{font:800 1.05rem Manrope,sans-serif;color:#fff;margin-bottom:13px}
-    .site-footer p,.site-footer li{font-size:.78rem;color:#AEB7AC;margin-bottom:9px}
+    .site-footer p,.site-footer li{font-size:.78rem;color:#B3C3CC;margin-bottom:9px}
     .site-footer h3{font:700 .85rem Manrope,sans-serif;color:#fff;margin-bottom:16px}
     .site-footer ul{list-style:none}
-    .site-footer a:hover{color:#D6B18B}
+    .site-footer a:hover{color:#F2C3AD}
     .footer-share{margin-top:24px}
     .share-button{min-height:var(--tap);border:1px solid rgba(255,255,255,.35);color:#F7F5EF;background:transparent;padding:11px 17px;font-weight:700;cursor:pointer}
-    .share-button:hover{border-color:#D6B18B;color:#D6B18B}
-    .footer-bottom{border-top:1px solid rgba(255,255,255,.13);margin-top:38px;padding-top:18px;text-align:center;font-size:.7rem;color:#929C91}
+    .share-button:hover{border-color:#F2C3AD;color:#F2C3AD}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.13);margin-top:38px;padding-top:18px;text-align:center;font-size:.7rem;color:#93A6B1}
     .floating-whatsapp{position:fixed;right:22px;bottom:22px;z-index:1100;width:56px;height:56px;display:grid;place-items:center;background:var(--green);color:#fff;box-shadow:0 8px 25px rgba(0,0,0,.22);border-radius:50%}
     .floating-whatsapp .ic{width:30px;height:30px}
-    .floating-whatsapp:hover{background:#176B3B}
+    .floating-whatsapp:hover{background:#146C43}
     .mobile-action-bar{display:none}
 
     @media(max-width:1050px){
@@ -214,7 +214,7 @@
       .section{padding:64px 0}
       .section-heading{margin-bottom:30px}
       .floating-whatsapp{display:none}
-      .mobile-action-bar{position:fixed;display:grid;grid-template-columns:1fr 1fr 1.25fr;left:0;right:0;bottom:0;z-index:1090;gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:var(--hdr);backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(25,33,28,.12)}
+      .mobile-action-bar{position:fixed;display:grid;grid-template-columns:1fr 1fr 1.25fr;left:0;right:0;bottom:0;z-index:1090;gap:8px;padding:9px 12px calc(9px + env(safe-area-inset-bottom));background:var(--hdr);backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(23,48,66,.14)}
       .mobile-action-bar a{display:flex;justify-content:center;align-items:center;gap:7px;min-height:46px;border-radius:9px;font-size:.78rem;font-weight:800}
       .mobile-call{color:var(--head);border:1px solid var(--line)}
       .mobile-quote{color:var(--head);background:var(--beige)}
@@ -268,71 +268,6 @@
       .trust-item{border-right:0;border-bottom:1px solid var(--line)}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
-  /* PREMIUM BRICK PHOTO GALLERY */
-.brick-gallery {
-    padding: 65px 5%;
-    background: #F5F2EB;
-}
-
-.brick-gallery-header {
-    text-align: center;
-    margin-bottom: 35px;
-}
-
-.brick-gallery-header h2 {
-    color: #202823;
-    font-size: clamp(26px, 4vw, 38px);
-    margin-bottom: 10px;
-}
-
-.brick-gallery-header p {
-    color: #59664F;
-    font-size: 15px;
-}
-
-.brick-gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-    max-width: 1200px;
-    margin: auto;
-}
-
-.brick-gallery-item {
-    overflow: hidden;
-    border-radius: 12px;
-    background: #fff;
-    box-shadow: 0 5px 18px rgba(0,0,0,0.08);
-    transition: transform .3s ease;
-}
-
-.brick-gallery-item:hover {
-    transform: translateY(-5px);
-}
-
-.brick-gallery-item img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    display: block;
-}
-
-@media (max-width: 768px) {
-    .brick-gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-    }
-
-    .brick-gallery-item img {
-        height: 165px;
-    }
-}
-
-@media (max-width: 380px) {
-    .brick-gallery-grid {
-        grid-template-columns: 1fr;
-    }
-}
   </style>
 
   <script type="application/ld+json">
@@ -533,105 +468,6 @@
         </div>
       </div>
     </section>
-    <section class="brick-gallery" id="brick-gallery">
-
-    <div class="brick-gallery-header">
-        <h2>Our Brick Photo Gallery</h2>
-        <p>Explore our brick collection at AL-SAYED Building Materials</p>
-    </div>
-
-    <div class="brick-gallery-grid">
-
-        <a class="brick-gallery-item" href="brick00.jpg.jpeg" target="_blank">
-            <img src="brick00.jpg.jpeg" alt="Building bricks Islamabad" loading="lazy">
-        </a>
-
-        <a class="brick-gallery-item" href="brick001.jpg.jpeg" target="_blank">
-            <img src="brick001.jpg.jpeg" alt="Construction bricks collection" loading="lazy">
-        </a>
-
-        <a class="brick-gallery-item" href="brick002.jpg.jpeg" target="_blank">
-            <img src="brick002.jpg.jpeg" alt="Quality building bricks" loading="lazy">
-        </a>
-
-        <a class="brick-gallery-item" href="brick01.jpg.jpeg" target="_blank">
-            <img src="brick01.jpg.jpeg" alt="Brick supplier Islamabad" loading="lazy">
-        </a>
-
-        <a class="brick-gallery-item" href="brick02.jpg.jpeg" target="_blank">
-            <img src="brick02.jpg.jpeg" alt="Red construction bricks" loading="lazy">
-        </a>
-
-        <a class="brick-gallery-item" href="brick03.jpg.jpeg" target="_blank">
-            <img src="brick03.jpg.jpeg" alt="Building material bricks" loading="lazy">
-        </a>
-
-        <a class="brick-gallery-item" href="brick04.jpg.jpeg" target="_blank">
-            <img src="brick04.jpg.jpeg" alt="Clay bricks collection" loading="lazy">
-        </a>
-
-        <a class="brick-gallery-item" href="brick05.jpg.jpeg" target="_blank">
-            <img src="brick05.jpg.jpeg" alt="Bricks for construction" loading="lazy">
-        </a>
-
-        <a class="brick-gallery-item" href="brick06.jpg.jpeg" target="_blank">
-            <img src="brick06.jpg.jpeg" alt="Construction brick supply" loading="lazy">
-        </a>
-
-        <a class="brick-gallery-item" href="brick07.jpg.jpeg" target="_blank">
-            <img src="brick07.jpg.jpeg" alt="Quality clay bricks" loading="lazy">
-        </a>
-
-        <a class="brick-gallery-item" href="brick08.jpg.jpeg" target="_blank">
-            <img src="brick08.jpg.jpeg" alt="Brick collection Pakistan" loading="lazy">
-        </a>
-
-        <a class="brick-gallery-item" href="brick09.jpg.jpeg" target="_blank">
-            <img src="brick09.jpg.jpeg" alt="Building bricks supplier" loading="lazy">
-        </a>
-
-        <a class="brick-gallery-item" href="brickback.jpg" target="_blank">
-            <img src="brickback.jpg" alt="Brick background photograph" loading="lazy">
-        </a>
-
-        <a class="brick-gallery-item" href="brickback.webp" target="_blank">
-            <img src="brickback.webp" alt="Brick collection photograph" loading="lazy">
-        </a>
-
-        <a class="brick-gallery-item" href="bricks1.jpg" target="_blank">
-            <img src="bricks1.jpg" alt="Bricks for building projects" loading="lazy">
-        </a>
-
-        <a class="brick-gallery-item" href="bricks17.jpg" target="_blank">
-            <img src="bricks17.jpg" alt="Construction brick stock" loading="lazy">
-        </a>
-
-        <a class="brick-gallery-item" href="bricks3.jpg" target="_blank">
-            <img src="bricks3.jpg" alt="Brick supplier Rawalpindi" loading="lazy">
-        </a>
-
-        <a class="brick-gallery-item" href="bricks4.jpg" target="_blank">
-            <img src="bricks4.jpg" alt="Building bricks stock" loading="lazy">
-        </a>
-
-        <a class="brick-gallery-item" href="bricks5.jpg" target="_blank">
-            <img src="bricks5.jpg" alt="Construction bricks Pakistan" loading="lazy">
-        </a>
-
-        <a class="brick-gallery-item" href="bricks6.jpg" target="_blank">
-            <img src="bricks6.jpg" alt="Quality bricks for houses" loading="lazy">
-        </a>
-
-        <a class="brick-gallery-item" href="bricks7.jpg" target="_blank">
-            <img src="bricks7.jpg" alt="Brick material collection" loading="lazy">
-        </a>
-
-        <a class="brick-gallery-item" href="bricks8.jpg" target="_blank">
-            <img src="bricks8.jpg" alt="AL-SAYED brick supply" loading="lazy">
-        </a>
-
-    </div>
-</section>
 
     <section class="section section-beige">
       <div class="container">
@@ -719,7 +555,7 @@
       themeToggle.setAttribute("aria-label",isDark?"Switch to day mode":"Switch to night mode");
       themeIcon.textContent=isDark?"☀":"☾";
       themeLabel.textContent=isDark?"Day mode":"Night mode";
-      document.querySelector('meta[name="theme-color"]').setAttribute("content",isDark?"#171D19":"#202823");
+      document.querySelector('meta[name="theme-color"]').setAttribute("content",isDark?"#0F1E2A":"#173042");
     }
     setTheme(document.documentElement.classList.contains("dark-mode"));
     themeToggle.addEventListener("click",()=>{
