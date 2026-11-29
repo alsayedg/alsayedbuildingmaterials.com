@@ -8,7 +8,7 @@
   <meta name="author" content="Al-Sayed Building Materials">
   <meta name="format-detection" content="telephone=no">
   <title>About Al-Sayed Building Materials | CEO Javed Hussain &amp; Sayed Hussain</title>
-  <meta name="description" content="Meet the leadership of Al-Sayed Building Materials, a building material supplier in Islamabad and Rawalpindi: present CEO Javed Hussain and former CEO Sayed Hussain.">
+  <meta name="description" content="Meet the leadership of Al-Sayed Building Materials, a building materials supplier in Islamabad and Rawalpindi, including CEO Javed Hussain and former CEO Sayed Hussain.">
   <link rel="canonical" href="https://alsayedbuildingmaterials.com/about.html">
   <link rel="icon" type="image/png" href="/logo.png">
   <link rel="apple-touch-icon" href="/logo.png">
@@ -16,12 +16,12 @@
   <meta property="og:locale" content="en_PK">
   <meta property="og:site_name" content="Al-Sayed Building Materials">
   <meta property="og:title" content="About Al-Sayed Building Materials | Our Leadership">
-  <meta property="og:description" content="Present CEO Javed Hussain and former CEO Sayed Hussain lead Al-Sayed Building Materials in Islamabad and Rawalpindi.">
+  <meta property="og:description" content="CEO Javed Hussain and former CEO Sayed Hussain lead Al-Sayed Building Materials in Islamabad and Rawalpindi.">
   <meta property="og:url" content="https://alsayedbuildingmaterials.com/about.html">
   <meta property="og:image" content="https://alsayedbuildingmaterials.com/photo1.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="About Al-Sayed Building Materials | Our Leadership">
-  <meta name="twitter:description" content="Meet CEO Javed Hussain and former CEO Sayed Hussain of Al-Sayed Building Materials.">
+  <meta name="twitter:description" content="Meet Javed Hussain, CEO, and former CEO Sayed Hussain of Al-Sayed Building Materials.">
   <meta name="twitter:image" content="https://alsayedbuildingmaterials.com/photo1.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,6 +66,14 @@
     .main-nav{display:flex;align-items:center;gap:22px}
     .main-nav a{font-size:.78rem;font-weight:700;color:var(--charcoal);transition:color .2s}
     .main-nav a:hover,.main-nav a.active{color:var(--bronze)}
+    .materials-dropdown{position:relative;display:inline-block}
+    .materials-dropdown summary{list-style:none;cursor:pointer;font-size:.78rem;font-weight:700;color:var(--charcoal);padding:8px 0}
+    .materials-dropdown summary::-webkit-details-marker{display:none}
+    .materials-dropdown summary::after{content:"⌄";margin-left:7px}
+    .materials-dropdown[open] summary::after{content:"⌃"}
+    .materials-menu{position:absolute;top:100%;left:0;min-width:170px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);z-index:1300;display:flex;flex-direction:column}
+    .materials-menu a{display:block;padding:10px 12px;border-radius:7px;white-space:nowrap}
+    .materials-menu a:hover{background:var(--beige)}
     .header-cta{display:inline-flex;align-items:center;justify-content:center;min-height:var(--tap);padding:11px 17px;background:var(--ink);color:#fff;font-size:.76rem;font-weight:700;transition:.2s}
     .header-cta:hover{background:var(--olive)}
     .menu-toggle{display:none;border:1px solid var(--line);background:transparent;color:var(--head);width:44px;height:44px;font-size:1.35rem;cursor:pointer;border-radius:9px}
@@ -169,6 +177,11 @@
       .main-nav.open{display:flex}
       .main-nav a{min-height:48px;display:flex;align-items:center;padding:12px;border-bottom:1px solid var(--line);font-size:.88rem}
       .main-nav a:last-child{border:0}
+      .materials-dropdown{display:block;width:100%;border-bottom:1px solid var(--line)}
+      .materials-dropdown summary{display:flex;align-items:center;min-height:48px;padding:12px;font-size:.88rem}
+      .materials-menu{position:static;width:100%;min-width:0;box-shadow:none;border:0;border-radius:0;padding:0 8px 8px;background:transparent}
+      .materials-menu a{min-height:42px;padding:10px 18px;border-bottom:0;font-size:.84rem}
+
       .section{padding:60px 0}
       .profile,.profile.flip{grid-template-columns:1fr;gap:28px}
       .profile.flip .profile-photo{order:0}
@@ -236,11 +249,15 @@
       <nav class="main-nav" id="mainNav" aria-label="Main navigation">
         <a href="/">Home</a>
         <a href="/about.html" class="active" aria-current="page">About</a>
-        <a href="/#materials">Materials</a>
-        <a href="/bricks.html">Bricks</a>
-        <a href="/cement.html">Cement</a>
-        <a href="/sand.html">Sand</a>
-        <a href="/crush.html">Crush</a>
+        <details class="materials-dropdown">
+          <summary>Materials</summary>
+          <div class="materials-menu">
+            <a href="/bricks.html">Bricks</a>
+            <a href="/cement.html">Cement</a>
+            <a href="/sand.html">Sand</a>
+            <a href="/crush.html">Crush</a>
+          </div>
+        </details>
         <a href="/ourprojects.html">Projects</a>
         <a href="/blog/">Blog</a>
         <a href="/#areas">Locations</a>
@@ -259,6 +276,28 @@
         <div class="eyebrow">About Al-Sayed Building Materials</div>
         <h1>The People Behind<span>Al-Sayed Building Materials</span></h1>
         <p>A building material supplier in Islamabad and Rawalpindi, led by experience, steady leadership and a commitment to serving customers with clear communication.</p>
+      </div>
+    </section>
+
+    <section class="section section-beige" id="ceo">
+      <div class="container">
+        <article class="profile">
+          <div class="profile-photo rv rv-l">
+            <img src="/photo1.webp" alt="Javed Hussain, Chief Executive Officer of Al-Sayed Building Materials" width="640" height="800" loading="eager" fetchpriority="high">
+            <span class="role-badge">Chief Executive Officer</span>
+          </div>
+          <div class="profile-text">
+            <div class="eyebrow">Chief Executive Officer</div>
+            <h2>Javed Hussain</h2>
+            <p class="profile-sub">Chief Executive Officer – Al-Sayed Building Materials</p>
+            <ul class="chips"><li>12+ Years of Experience</li><li>Construction Materials Expert</li><li>Quality-Focused Leadership</li></ul>
+            <p>Javed Hussain is the Chief Executive Officer of Al-Sayed Building Materials, a trusted building materials supplier serving Islamabad and Rawalpindi. With over 12 years of experience in the construction materials industry, he brings extensive expertise in bricks, sand, crush, cement, and other essential construction materials.</p>
+            <p>Known for his strong commitment to quality, he believes in providing reliable construction materials without compromising on standards. His in-depth knowledge of materials from different regions enables him to assess their quality, compare their characteristics, and recommend suitable options according to each project's requirements.</p>
+            <p>He also specializes in construction material estimation, helping clients determine the approximate quantities and costs of bricks, sand, crush, and cement required for their construction projects. His practical guidance helps customers make informed decisions and manage their construction budgets effectively.</p>
+            <p>Under his leadership, Al-Sayed Building Materials focuses on quality construction materials, competitive prices, expert guidance, and timely delivery, making it a dependable construction materials partner in Islamabad and Rawalpindi.</p>
+            <p><strong>Academic Qualification:</strong> Master's Degree in Urdu</p>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -282,32 +321,9 @@
         </div>
       </div>
     </section>
-
-    <section class="section section-beige" id="present-ceo">
-      <div class="container">
-        <article class="profile">
-          <div class="profile-photo rv rv-l">
-            <img src="/photo1.webp" alt="Javed Hussain, present CEO of Al-Sayed Building Materials" width="640" height="800" loading="lazy">
-            <span class="role-badge">Present CEO</span>
-          </div>
-          <div class="profile-text">
-            <div class="eyebrow">Present CEO</div>
-            <h2>Javed Hussain</h2>
-            <p class="profile-sub">Chief Executive Officer, Al-Sayed Building Materials</p>
-            <ul class="chips"><li>12 years of experience</li><li>Master’s in Urdu</li><li>Leading Al-Sayed today</li></ul>
-            <p>Javed Hussain is the present Chief Executive Officer of Al-Sayed Building Materials. With 12 years of experience behind him, he now carries the responsibility of leading the business and serving its customers in Islamabad and Rawalpindi.</p>
-            <p>He completed his Master’s in Urdu, and today he has dedicated his time and effort to Al-Sayed. His academic background in language and literature reflects a strong focus on communication, which matters in a business where clear conversations about material, quantity and delivery location help customers plan their projects with confidence.</p>
-            <details class="folder">
-              <summary>More about Javed Hussain</summary>
-              <div class="fb">
-                <p>Under his leadership, Al-Sayed Building Materials continues to supply bricks, cement, construction sand and stone crush for house construction, boundary walls, commercial buildings and bulk project requirements.</p>
-                <p>Customers can reach the company directly by phone or WhatsApp to discuss material requirements, current rates and delivery to their site.</p>
-              </div>
-            </details>
-          </div>
-        </article>
-      </div>
-    </section>
+     <div class="profile-photo rv rv-r">
+            <img src="/photo2.webp" alt="Sayed Hussain, former CEO of Al-Sayed Building Materials" width="640" height="800" loading="lazy">
+            <span class="role-badge alt">Former CEO</span>
 
     <section class="section" id="former-ceo">
       <div class="container">
@@ -315,9 +331,9 @@
           <div class="profile-text">
             <div class="eyebrow">Former CEO &amp; backbone of the business</div>
             <h2>Sayed Hussain</h2>
-            <p class="profile-sub">Former Chief Executive Officer, Al-Sayed Building Materials</p>
-            <ul class="chips"><li>20 years of experience</li><li>Arrived in 2006</li><li>Backbone of Al-Sayed</li></ul>
-            <p>Sayed Hussain is the former Chief Executive Officer of Al-Sayed Building Materials. He has 20 years of experience in the building materials field and arrived at the business in 2006. Now, in 2026, he remains the backbone of Al-Sayed.</p>
+            <p class="profile-sub">Founder Of Al-Sayed Building Materials</p>
+            <ul class="chips"><li>20 years experience</li><li>Founded in 2006</li><li> of Al-Sayed Building Materials</li></ul>
+            <p>Sayed Hussain is the Founder of Al-Sayed Building Materials. He has 20 years of experience in the building materials field and Started  the business in 2006. Now, in 2026, he remains the backbone of Al-Sayed.</p>
             <p>Twenty years in the same field build deep practical knowledge, and that experience continues to support the business today, even though the leadership responsibility now rests with CEO Javed Hussain.</p>
             <details class="folder">
               <summary>More about Sayed Hussain</summary>
@@ -327,9 +343,7 @@
               </div>
             </details>
           </div>
-          <div class="profile-photo rv rv-r">
-            <img src="/photo2.webp" alt="Sayed Hussain, former CEO of Al-Sayed Building Materials" width="640" height="800" loading="lazy">
-            <span class="role-badge alt">Former CEO</span>
+         
           </div>
         </article>
       </div>
@@ -344,7 +358,7 @@
         <div class="timeline">
           <div class="t-item"><div class="t-year">2006</div><p>Sayed Hussain arrives at Al-Sayed Building Materials and begins his journey in the business.</p></div>
           <div class="t-item"><div class="t-year">2006 – 2026</div><p>Twenty years of experience in the building materials field, building the knowledge and relationships that support the business.</p></div>
-          <div class="t-item"><div class="t-year">2026</div><p>Javed Hussain serves as the present CEO, while Sayed Hussain remains the backbone of Al-Sayed.</p></div>
+          <div class="t-item"><div class="t-year">2026</div><p>Javed Hussain serves as the CEO, while Sayed Hussain remains the backbone of Al-Sayed.</p></div>
         </div>
       </div>
     </section>
