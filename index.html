@@ -969,7 +969,7 @@
     <form class="ai-form" id="aiForm" autocomplete="off">
       <button class="ai-lang" id="aiLang" type="button" hidden aria-label="Voice language">EN</button>
       <button class="ai-mic" id="aiMic" type="button" hidden aria-label="Speak your question">🎤</button>
-      <input id="aiInput" type="text" maxlength="300" placeholder="Ask, or say “show me bricks”…" aria-label="Your question">
+      <input id="aiInput" type="text" maxlength="1200" placeholder="Ask in English, Urdu, or Roman Urdu…" aria-label="Your question">
       <button class="ai-send" id="aiSend" type="submit" aria-label="Send">➤</button>
     </form>
     <div class="ai-foot"><span>Answers can contain mistakes. Please confirm rates and availability with our team.</span><a class="ai-wa" id="aiWa" href="https://wa.me/923109871812" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#wa"/></svg>WhatsApp</a></div>
@@ -1066,12 +1066,9 @@
     /* close the Materials dropdown when clicking elsewhere */
     document.addEventListener("click",e=>{const d=document.querySelector(".materials-dropdown[open]");if(d&&!d.contains(e.target))d.removeAttribute("open")});
 
-    /* ===== Al-Sayed assistant (powered by Claude when connected) =====
-       1) Deploy claude-worker.js (Cloudflare Worker) and add your Anthropic key as the secret ANTHROPIC_API_KEY.
-       2) Paste the Worker URL into AI_ENDPOINT below.
-       Leave it empty and the assistant still works with built-in answers, photos and the WhatsApp hand-off. */
+    /* ===== Al-Sayed assistant (connected to OpenAI via Cloudflare Worker) ===== */
     (function(){
-      const AI_ENDPOINT="";
+      const AI_ENDPOINT="https://al-sayed-ai.alsayedbuildingmaterials.workers.dev";
       const WA_NUM="923109871812";
       const $=id=>document.getElementById(id);
       const panel=$("aiPanel"),launch=$("aiLaunch"),msgs=$("aiMsgs"),chips=$("aiChips"),form=$("aiForm"),input=$("aiInput"),
@@ -1079,7 +1076,7 @@
             vCap=$("aiViewCap"),vLink=$("aiViewLink"),mic=$("aiMic"),langBtn=$("aiLang");
       const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let history=[],started=false,busy=false,count=0,last=0,lastQ="",rec=null;
-      status.textContent=AI_ENDPOINT?"Powered by Claude · English & Urdu":"Quick answers · photos & contact";
+      status.textContent=AI_ENDPOINT?"Al-Sayed AI · English & اردو":"Quick answers · photos & contact";
 
       /* Photos the assistant can show. Every path is a file already on your website. */
       const CATALOG={
@@ -1145,14 +1142,25 @@
       }
 
       const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-      const fmt=t=>esc(t).replace(/\n/g,"<br>").replace(/(\/(?:bricks|cement|sand|crush|generalsupply|about)\.html|\/project\.htm)/g,'<a href="$1">$1</a>');
+      const fmt=t=>esc(t)
+        .replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>")
+        .replace(/\n/g,"<br>")
+        .replace(/(\/(?:bricks|cement|sand|crush|generalsupply|about|contactus)\.html(?:#[a-z0-9-]+)?|\/project\.htm|\/blog\/[a-z0-9\/-]*|\/#steel-marble)/gi,'<a href="$1">$1</a>');
       const scroll=()=>{msgs.scrollTop=msgs.scrollHeight};
-      function actLink(act){const a=document.createElement("a");a.className="act";a.href=act[0];a.textContent=act[1]+" →";a.addEventListener("click",()=>{if(act[0].charAt(0)==="#")close()});return a}
-      function addUser(t){const d=document.createElement("div");d.className="msg user";d.textContent=t;msgs.appendChild(d);scroll()}
-      function typing(){const d=document.createElement("div");d.className="typing";d.innerHTML="<i></i><i></i><i></i>";msgs.appendChild(d);scroll();return d}
+      function actLink(act){
+        const a=document.createElement("a");a.className="act";a.href=act[0];a.textContent=act[1]+" →";
+        a.addEventListener("click",()=>{if(act[0].charAt(0)==="#")close()});
+        return a;
+      }
+      function addUser(t){
+        const d=document.createElement("div");d.className="msg user";d.dir="auto";d.textContent=t;msgs.appendChild(d);scroll();
+      }
+      function typing(){
+        const d=document.createElement("div");d.className="typing";d.innerHTML="<i></i><i></i><i></i>";msgs.appendChild(d);scroll();return d;
+      }
       function typeBot(text,act){
         return new Promise(res=>{
-          const d=document.createElement("div");d.className="msg bot";msgs.appendChild(d);
+          const d=document.createElement("div");d.className="msg bot";d.dir="auto";msgs.appendChild(d);
           const fin=()=>{d.innerHTML=fmt(text);if(act)d.appendChild(actLink(act));scroll();res(d)};
           if(reduce||text.length>700){fin();return}
           const w=text.split(" ");let n=0;
@@ -1195,36 +1203,53 @@
       }
 
       QUICK.forEach(([k,l])=>{const b=document.createElement("button");b.type="button";b.textContent="📷 "+l;b.addEventListener("click",()=>{
-        if(!started)start();const c=CATALOG[k];addUser("Show me "+l.toLowerCase()+" photos");showPhotos([k]);});quick.appendChild(b)});
+        if(!started)start();addUser("Show me "+l.toLowerCase()+" photos");showPhotos([k]);});quick.appendChild(b)});
 
       function start(){
         if(started)return;started=true;
         const t=typing();
-        setTimeout(async()=>{t.remove();await typeBot("Assalam o Alaikum! I’m the Al-Sayed assistant. Ask me about materials, tap a 📷 category to see photos, or tell me what you’re building and I’ll help you prepare an enquiry.");
+        setTimeout(async()=>{t.remove();await typeBot("Assalam o Alaikum! I’m the Al-Sayed assistant. Ask me about materials in English, Urdu, or Roman Urdu, tap a 📷 category for photos, or share your location and list to prepare a WhatsApp quote.");
           setChips(["Which sand is best for plastering?","Show me bricks","Do you supply steel and marble?","Help me prepare a quote"])},600);
       }
 
       async function ask(q){
         q=(q||"").trim();if(!q||busy)return;
         if(Date.now()-last<1000)return;
-        if(count>=25){await typeBot("We have covered a lot! For anything else, please message our team on WhatsApp.");return}
+        if(count>=60){await typeBot("We have covered a lot! Start a new chat with ↺ above or message our team directly on WhatsApp.");return}
         last=Date.now();count++;busy=true;send.disabled=true;chips.innerHTML="";
         addUser(q);lastQ=q;updWa();history.push({role:"user",content:q});input.value="";
-        const t=typing();let reply=null,act=null,photos=[],enquiry=null,tp=topicOf(q);
+        const t=typing();let reply=null,act=null,photos=[],enquiry=null,followups=null,tp=topicOf(q),offlineNote=false;
         if(AI_ENDPOINT){
           try{
             const c=new AbortController(),to=setTimeout(()=>c.abort(),25000);
-            const r=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history.slice(-10)}),signal:c.signal});
+            const r=await fetch(AI_ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:history.slice(-16)}),signal:c.signal});
             clearTimeout(to);
-            if(r.ok){const d=await r.json();if(d&&d.reply){reply=d.reply;photos=d.photos||[];enquiry=d.enquiry||null;if(photos[0])tp=photos[0]}}
-          }catch(e){}
+            const d=await r.json().catch(()=>null);
+            if(r.ok&&d&&d.reply){
+              reply=d.reply;act=d.action||null;photos=d.photos||[];enquiry=d.enquiry||null;
+              followups=Array.isArray(d.followups)&&d.followups.length?d.followups:null;
+              if(photos[0])tp=photos[0];
+            }else{
+              console.warn("AI endpoint returned non-OK or missing reply:",r.status,d);
+              if(r.status===429&&d&&d.reply){reply=d.reply}
+              else{offlineNote=true}
+            }
+          }catch(e){
+            console.warn("AI endpoint request failed:",e);
+            offlineNote=true;
+          }
         }
-        if(!reply){const l=local(q);reply=l.a;act=l.l||null;photos=l.photos||[];tp=l.tp||tp;await new Promise(r=>setTimeout(r,500))}
+        if(!reply){
+          const l=local(q);
+          reply=(offlineNote?"(Live AI is temporarily unreachable — showing a quick guide answer.)\n\n":"")+l.a;
+          act=l.l||null;photos=l.photos||[];tp=l.tp||tp;
+          await new Promise(r=>setTimeout(r,450));
+        }
         t.remove();
         await typeBot(reply,act);history.push({role:"assistant",content:reply});
         if(photos.length)showPhotos(photos);
         if(enquiry)showEnquiry(enquiry);
-        setChips(FOLLOW[tp]||FOLLOW._);
+        setChips(followups||FOLLOW[tp]||FOLLOW._);
         busy=false;send.disabled=false;if(window.innerWidth>820)input.focus();
       }
 
