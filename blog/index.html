@@ -21,171 +21,102 @@
     <link rel="canonical" href="https://alsayedbuildingmaterials.com/blog/">
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background: #f7f7f7;
-            color: #222;
-            line-height: 1.6;
-        }
-
-        header {
-            background: #0b1f3a;
-            color: white;
-            padding: 18px 20px;
-        }
-
-        .header-inner {
-            max-width: 1100px;
-            margin: auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 20px;
-        }
-
-        .logo {
-            color: white;
-            text-decoration: none;
-            font-size: 22px;
-            font-weight: bold;
-        }
-
-        nav {
-            display: flex;
-            gap: 18px;
-            flex-wrap: wrap;
-        }
-
-        nav a {
-            color: white;
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        nav a:hover {
-            color: #f97316;
-        }
-
-        .hero {
-            background: white;
-            text-align: center;
-            padding: 55px 20px;
-        }
-
-        .hero h1 {
-            margin: 0 0 12px;
-            font-size: 38px;
-            color: #0b1f3a;
-        }
-
-        .hero p {
-            max-width: 750px;
-            margin: auto;
-            color: #555;
-            font-size: 17px;
-        }
-
-        .blog-container {
-            max-width: 1100px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-
-        .blog-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 22px;
-        }
-
-        .blog-card {
-            background: white;
-            border-radius: 12px;
-            padding: 25px;
-            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
-        }
-
-        .blog-card h2 {
-            color: #0b1f3a;
-            font-size: 22px;
-            margin-top: 0;
-        }
-
-        .blog-card p {
-            color: #555;
-        }
-
-        .read-more {
-            display: inline-block;
-            margin-top: 10px;
-            background: #f97316;
-            color: white;
-            padding: 10px 16px;
-            border-radius: 7px;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .read-more:hover {
-            background: #c2410c;
-        }
-
-        footer {
-            margin-top: 50px;
-            background: #0b1f3a;
-            color: white;
-            text-align: center;
-            padding: 25px 15px;
-        }
-
-        footer a {
-            color: white;
-            text-decoration: none;
-        }
-
-        @media (max-width: 800px) {
-            .header-inner {
-                flex-direction: column;
-            }
-
-            nav {
-                justify-content: center;
-            }
-
-            .blog-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .hero h1 {
-                font-size: 30px;
-            }
-        }
-    </style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"DM Sans",Arial,sans-serif;background:#F8F7F3;color:#23272B;line-height:1.7;overflow-x:hidden}
+img{max-width:100%;height:auto}
+a{color:#B3402A}
+a:focus-visible{outline:3px solid #B3402A;outline-offset:3px}
+.site-header{background:#23272B;border-bottom:4px solid #B3402A;color:#fff}
+.header-inner{max-width:1180px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff;min-height:48px}
+.brand img{width:46px;height:46px;object-fit:contain;background:#fff;border-radius:10px;padding:3px}
+.brand-name{display:block;font-family:Manrope,sans-serif;font-weight:800;font-size:.86rem;letter-spacing:.035em;line-height:1.25;color:#fff}
+.brand-location{display:block;color:#D8DDE0;font-size:.64rem;letter-spacing:.12em;margin-top:4px}
+.main-nav{display:flex;flex-wrap:wrap;gap:4px}
+.main-nav a{color:#fff;text-decoration:none;font-weight:700;font-size:.85rem;min-height:44px;display:inline-flex;align-items:center;padding:10px 12px;border-radius:8px}
+.main-nav a:hover,.main-nav a.active{color:#fff;background:#B3402A}
+.hero{background:#23272B;color:#fff;text-align:center;padding:52px 20px}
+.hero h1{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.03em;margin:0 0 12px;font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.15;color:#fff}
+.hero p{max-width:750px;margin:0 auto;color:#D8DDE0;font-size:1.05rem}
+.blog-container,.article,.container{max-width:1100px;margin:0 auto;padding:36px 20px 10px}
+.article,.container{max-width:920px}
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:22px}
+.blog-card{background:#fff;border:1px solid #DADDDA;border-top:4px solid #B3402A;border-radius:14px;padding:25px;box-shadow:0 10px 30px rgba(35,39,43,.08);display:flex;flex-direction:column}
+.blog-card h2{font-family:Manrope,sans-serif;color:#23272B;font-size:1.35rem;line-height:1.3;margin:0 0 10px}
+.blog-card p{color:#4F5C64;flex:1}
+.read-more{display:inline-flex;align-items:center;min-height:48px;margin-top:12px;background:#B3402A;color:#fff;padding:12px 18px;border-radius:9px;text-decoration:none;font-weight:800;align-self:flex-start}
+.read-more:hover{background:#8F3220}
+.article-box,article{background:#fff;border:1px solid #DADDDA;border-radius:16px;padding:clamp(22px,4vw,40px);box-shadow:0 10px 30px rgba(35,39,43,.08)}
+h1{font-family:Manrope,sans-serif;font-weight:800;letter-spacing:-.03em;color:#23272B;font-size:clamp(1.8rem,5vw,2.5rem);line-height:1.2;margin-top:0}
+h2{font-family:Manrope,sans-serif;color:#23272B;margin-top:34px;line-height:1.3}
+h3{font-family:Manrope,sans-serif;color:#23272B;margin-top:24px}
+p,li{color:#3d464d}
+.note,.highlight{background:#EFEDE6;border-left:5px solid #B3402A;padding:15px 18px;margin:25px 0;border-radius:0 10px 10px 0}
+.cta{background:#23272B;color:#fff;padding:26px;border-radius:14px;margin-top:35px}
+.cta h2{color:#fff}
+.cta p{color:#D8DDE0}
+.rate-cta{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}
+.btn-wa,.btn-call{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:13px 22px;border-radius:999px;text-decoration:none;font-weight:800;font-size:1rem;text-align:center}
+.btn-wa{background:#198754;color:#fff;box-shadow:0 10px 24px rgba(25,135,84,.3)}
+.btn-wa:hover{background:#146c43}
+.btn-call{background:#fff;color:#23272B;border:2px solid #23272B}
+.btn-call:hover{border-color:#B3402A;color:#B3402A}
+.cta .btn-call{background:transparent;color:#fff;border-color:#fff}
+.button{display:inline-flex;align-items:center;min-height:52px;background:#198754;color:#fff;text-decoration:none;padding:13px 22px;border-radius:999px;font-weight:800;margin-top:15px}
+.back-link{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:1100;display:inline-flex;align-items:center;gap:9px;min-height:56px;padding:0 20px;border-radius:999px;background:#198754;color:#fff;text-decoration:none;font-weight:800;box-shadow:0 12px 30px rgba(25,135,84,.4)}
+.wa-float:hover{background:#146c43}
+.wa-float svg{width:26px;height:26px;fill:#fff;flex:none}
+.site-footer{background:#23272B;color:#D8DDE0;margin-top:56px;padding:48px 20px 26px}
+.footer-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:30px}
+.footer-brand{font:800 1.05rem Manrope,sans-serif;color:#fff;margin-bottom:12px}
+.site-footer h3{color:#fff;font-size:.9rem;margin:0 0 14px}
+.site-footer p{color:#D8DDE0;margin:0 0 10px}
+.footer-links{display:flex;flex-direction:column}
+.footer-links a{color:#D8DDE0;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding:6px 0}
+.footer-links a:hover{color:#fff;text-decoration:underline}
+.copyright{max-width:1180px;margin:30px auto 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.16);font-size:.88rem;color:#aeb6bb}
+@media(max-width:700px){
+ .header-inner{flex-direction:column;align-items:flex-start;padding:14px 16px}
+ .main-nav{width:100%}
+ .main-nav a{padding:10px 9px;font-size:.82rem}
+ .hero{padding:40px 16px}
+ .blog-container,.article,.container{padding:26px 14px 6px}
+ .rate-cta .btn-wa,.rate-cta .btn-call{flex:1 1 100%}
+ .wa-float{right:14px;bottom:14px}
+}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../logo.png">
+<meta name="theme-color" content="#23272B">
 </head>
 
 <body>
 
-<header>
+<header class="site-header">
     <div class="header-inner">
-
-        <a href="../" class="logo">
-            AL-SAYED BUILDING MATERIALS
+        <a class="brand" href="../index.html" aria-label="Al-Sayed Building Materials home">
+            <img src="../logo.png" alt="Al-Sayed Building Materials logo" width="46" height="46">
+            <span>
+                <span class="brand-name">AL-SAYED BUILDING MATERIALS</span>
+                <span class="brand-location">ISLAMABAD &amp; RAWALPINDI · SINCE 2006</span>
+            </span>
         </a>
-
-        <nav>
-            <a href="../">Home</a>
+        <nav class="main-nav" aria-label="Main navigation">
+            <a href="../index.html">Home</a>
             <a href="../bricks.html">Bricks</a>
             <a href="../cement.html">Cement</a>
             <a href="../sand.html">Sand</a>
             <a href="../crush.html">Crush</a>
-            <a href="./">Blog</a>
-            <a href="../#contact">Contact</a>
+            <a href="../steel.html">Steel</a>
+            <a href="../marble.html">Marble</a>
+            <a href="../areas.html">Areas</a>
+            <a href="../blog.html" class="active">Blog</a>
+            <a href="../contactus.html">Contact</a>
         </nav>
-
     </div>
 </header>
 
@@ -198,6 +129,10 @@
         for construction projects in Islamabad and Rawalpindi.
     </p>
 
+    <div class="rate-cta" style="justify-content:center">
+        <a class="btn-wa" href="https://wa.me/923109871812?text=Assalamualaikum%2C%20I%20need%20building%20materials%20rate.%20Material%3A%20__%20Quantity%3A%20__%20Delivery%20area%3A%20__" target="_blank" rel="noopener noreferrer">Get Today&#8217;s Rate on WhatsApp</a>
+        <a class="btn-call" href="tel:+923109871812" style="background:transparent;color:#fff;border-color:#fff">Call +92 310 9871812</a>
+    </div>
 </section>
 
 <main class="blog-container">
@@ -235,7 +170,7 @@
 
 
         <article class="blog-card">
-            <h2>Sand Types for Construction</h2>
+            <h2>Construction Sand in Islamabad &amp; Rawalpindi</h2>
 
             <p>
                 Learn about commonly used construction sand and what
@@ -243,14 +178,14 @@
             </p>
 
             <a class="read-more"
-               href="sand-rates-islamabad-rawalpindi/">
+               href="../sand.html">
                 Read Article
             </a>
         </article>
 
 
         <article class="blog-card">
-            <h2>Crush & Bajri Guide</h2>
+            <h2>Stone Crush &amp; Bajri in Islamabad &amp; Rawalpindi</h2>
 
             <p>
                 Understand common crush sizes such as 3/4 inch and
@@ -258,60 +193,83 @@
             </p>
 
             <a class="read-more"
-               href="crush-rates-islamabad-rawalpindi/">
+               href="../crush.html">
                 Read Article
             </a>
         </article>
 
 
         <article class="blog-card">
-            <h2>How Many Bricks for a 5 Marla House?</h2>
+            <h2>Bricks for House Construction</h2>
 
             <p>
-                A practical introduction to estimating brick requirements
-                for residential construction.
+                Brick types, quality and delivery for residential
+                construction in Islamabad and Rawalpindi.
             </p>
 
             <a class="read-more"
-               href="how-many-bricks-for-5-marla-house/">
+               href="../bricks.html">
                 Read Article
             </a>
         </article>
 
 
         <article class="blog-card">
-            <h2>Complete Building Material Checklist</h2>
+            <h2>Cement for House Construction</h2>
 
             <p>
-                A useful checklist covering major construction materials
-                that may be required during a building project.
+                Cement types and supply for residential and
+                commercial construction projects.
             </p>
 
             <a class="read-more"
-               href="building-material-checklist/">
+               href="../cement.html">
                 Read Article
             </a>
         </article>
 
     </div>
 
+    <div class="rate-cta">
+            <a class="btn-wa" href="https://wa.me/923109871812?text=Assalamualaikum%2C%20I%20need%20building%20materials%20rate.%20Material%3A%20__%20Quantity%3A%20__%20Delivery%20area%3A%20__" target="_blank" rel="noopener noreferrer">Get Today&#8217;s Rate on WhatsApp</a>
+            <a class="btn-call" href="tel:+923109871812">Call +92 310 9871812</a>
+        </div>
 </main>
 
-<footer>
-
-    <p>
-        © 2026 AL-SAYED BUILDING MATERIALS
-    </p>
-
-    <p>
-        Building Materials Supplier in Islamabad & Rawalpindi
-    </p>
-
-    <p>
-        <a href="../">Back to Home</a>
-    </p>
-
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div>
+            <div class="footer-brand">AL-SAYED BUILDING MATERIALS</div>
+            <p>Building material supplier in Islamabad &amp; Rawalpindi since 2006 — bricks, cement, construction sand, stone crush, steel, marble and Gerha.</p>
+            <p>K-Block, Gulberg Greens, Islamabad, Pakistan</p>
+            <p><a href="tel:+923109871812" style="color:#fff;font-weight:800">+92 310 9871812</a></p>
+        </div>
+        <div>
+            <h3>Materials &amp; Pages</h3>
+            <div class="footer-links">
+                <a href="../bricks.html">Bricks</a>
+                <a href="../cement.html">Cement</a>
+                <a href="../sand.html">Construction Sand</a>
+                <a href="../crush.html">Stone Crush</a>
+                <a href="../steel.html">Steel</a>
+                <a href="../marble.html">Marble</a>
+                <a href="../areas.html">Areas We Serve</a>
+                <a href="../blog.html">Blog</a>
+                <a href="../contactus.html">Contact</a>
+            </div>
+        </div>
+        <div>
+            <h3>Get Today&#8217;s Rate</h3>
+            <p>Rates change with quantity, delivery area and market conditions. Send the material, quantity and delivery area for an accurate quote.</p>
+            <div class="rate-cta">
+                <a class="btn-wa" href="https://wa.me/923109871812?text=Assalamualaikum%2C%20I%20need%20building%20materials%20rate.%20Material%3A%20__%20Quantity%3A%20__%20Delivery%20area%3A%20__" target="_blank" rel="noopener noreferrer">Get Today&#8217;s Rate on WhatsApp</a>
+                <a class="btn-call" href="tel:+923109871812" style="background:transparent;color:#fff;border-color:#fff">Call +92 310 9871812</a>
+            </div>
+        </div>
+    </div>
+    <div class="copyright">&#169; 2026 Al-Sayed Building Materials. All rights reserved.</div>
 </footer>
+<a class="wa-float" href="https://wa.me/923109871812?text=Assalamualaikum%2C%20I%20need%20building%20materials%20rate.%20Material%3A%20__%20Quantity%3A%20__%20Delivery%20area%3A%20__" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp for today's building materials rate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg><span>WhatsApp</span></a>
 
 </body>
 </html>
