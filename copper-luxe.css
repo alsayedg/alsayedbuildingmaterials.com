@@ -1,0 +1,87 @@
+/* ============================================================
+   AL-SAYED — COPPER LUXE design system (staging preview)
+   Midnight Charcoal #171D24 · Luxury Copper #C87943
+   Warm Champagne #D99562 · Ivory Mist #F4F1EB
+   Pure White #FFFFFF · WhatsApp Green #25D366
+   DM Sans headings/nav/buttons · Manrope body
+   Loaded after each page's inline CSS; remaps theme variables
+   and refines components. Roll-out = add this file + link tag.
+   ============================================================ */
+:root{
+  --cl-charcoal:#171D24; --cl-copper:#C87943; --cl-champagne:#D99562;
+  --cl-ivory:#F4F1EB; --cl-white:#FFFFFF; --cl-wa:#25D366;
+  /* remap existing page variables (all page variants) */
+  --ink:#171D24; --head:#171D24; --charcoal:#171D24; --navy:#171D24;
+  --bronze:#C87943; --cta:#C87943; --cta-d:#A85F30; --accent:#C87943; --accent-d:#A85F30;
+  --orange:#C87943; --orange-dark:#A85F30; --orange-light:#D99562; --blue:#C87943;
+  --olive:#5A4636; --beige:#EFE7DA; --sand:#EFE7DA; --alt:#EFE9DF; --chip:#EFE9DF;
+  --paper:#F4F1EB; --card:#FFFFFF; --white:#FFFFFF;
+  --muted:#5C564C; --line:#E3DCD0; --border:#E3DCD0; --text:#2A2E33;
+  --green:#25D366; --green-d:#1DA851;
+  --hdr:rgba(23,29,36,.97);
+  --shadow:0 18px 45px rgba(23,29,36,.10);
+  --radius:16px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--cl-ivory)!important;color:#2A2E33;font-family:Manrope,system-ui,sans-serif;line-height:1.65}
+h1,h2,h3,h4,h5,.btn,button,nav,.main-nav,.site-header,.eyebrow{font-family:"DM Sans",Manrope,sans-serif!important}
+h1{letter-spacing:-.02em;line-height:1.08}
+h2{letter-spacing:-.015em}
+::selection{background:#D99562;color:#171D24}
+a{transition:color .25s ease}
+:focus-visible{outline:3px solid #D99562;outline-offset:2px}
+
+/* Header / footer — Midnight Charcoal */
+.site-header,header.site-header{background:rgba(23,29,36,.97)!important;color:#F4F1EB;backdrop-filter:blur(10px);border-bottom:1px solid rgba(217,149,98,.35);box-shadow:0 10px 30px rgba(23,29,36,.25)}
+.site-header a,.main-nav a,.nav a{color:#F4F1EB!important}
+.site-header a:hover,.main-nav a:hover,.nav a:hover{color:#D99562!important}
+.site-footer,footer.site-footer,footer{background:#171D24!important;color:#D8D2C6!important}
+.site-footer a,footer a{color:#EFE7DA!important}
+.site-footer a:hover,footer a:hover{color:#D99562!important}
+.topbar{background:#171D24!important;color:#D99562!important}
+
+/* Buttons — Luxury Copper primary, Champagne hover, WA green */
+.btn,.button{border-radius:999px!important;font-weight:700;letter-spacing:.01em;transition:transform .25s ease,background .25s ease,box-shadow .25s ease;min-height:48px}
+.btn:hover,.button:hover{transform:translateY(-2px)}
+.btn-bronze,.btn-primary,.btn-cta,.cta-btn{background:#C87943!important;color:#fff!important;box-shadow:0 12px 28px rgba(200,121,67,.35)}
+.btn-bronze:hover,.btn-primary:hover,.btn-cta:hover,.cta-btn:hover{background:#D99562!important;color:#171D24!important}
+.btn-wa,.ai-wa,.floating-whatsapp,.mobile-wa,a[href*="wa.me"].btn{background:#25D366!important;color:#0B2E1A!important;box-shadow:0 12px 28px rgba(37,211,102,.35)}
+.btn-wa:hover,.floating-whatsapp:hover{background:#D99562!important;color:#171D24!important}
+.btn-call{background:transparent!important;color:#F4F1EB!important;border:1.5px solid #D99562!important}
+.btn-call:hover{background:#D99562!important;color:#171D24!important}
+.chip,.pill,.rate-chips a{border:1px solid #E3DCD0;background:#fff;border-radius:999px;transition:all .25s ease}
+.chip:hover,.pill:hover,.rate-chips a:hover{border-color:#C87943;color:#A85F30;transform:translateY(-1px)}
+
+/* Cards / sections — Pure White on Ivory Mist, elegant lift */
+.card,[class*="-card"],.material-card,.area-card,.guide-card,.review-card{background:#FFFFFF;border:1px solid #E9E2D4;border-radius:18px;box-shadow:0 14px 38px rgba(23,29,36,.08);transition:transform .3s ease,box-shadow .3s ease}
+.card:hover,[class*="-card"]:hover{transform:translateY(-4px);box-shadow:0 24px 50px rgba(23,29,36,.14)}
+[class*="-card"] img{border-radius:14px}
+section{scroll-margin-top:90px}
+.eyebrow{color:#C87943!important;text-transform:uppercase;letter-spacing:.14em;font-weight:700;font-size:.78rem}
+input,select,textarea{border:1.5px solid #E3DCD0!important;border-radius:12px!important;background:#fff;font-family:Manrope,sans-serif}
+input:focus,select:focus,textarea:focus{border-color:#C87943!important;outline:none;box-shadow:0 0 0 3px rgba(217,149,98,.35)}
+.mobile-action-bar{background:rgba(23,29,36,.97)!important;border-top:1px solid rgba(217,149,98,.4)}
+.mobile-action-bar a{color:#F4F1EB!important;min-height:52px}
+img{max-width:100%}
+
+/* Night mode — Copper Luxe dark (charcoal deepened, copper glow) */
+html[data-theme="dark"]{
+  --ink:#F4F1EB; --head:#F7F2E8; --charcoal:#F4F1EB; --navy:#F4F1EB;
+  --bronze:#D99562; --cta:#C87943; --cta-d:#D99562; --accent:#D99562; --accent-d:#D99562;
+  --orange:#D99562; --orange-light:#E8B183;
+  --olive:#C9BBA6; --beige:#1E262F; --sand:#1E262F; --alt:#1E262F; --chip:#232E38;
+  --paper:#12181F; --card:#1C242E; --white:#1C242E;
+  --muted:#B9B2A4; --line:#2C3742; --border:#2C3742; --text:#EDE8DD;
+  --hdr:rgba(18,24,31,.97); --shadow:0 18px 45px rgba(0,0,0,.4);
+}
+html[data-theme="dark"] body{background:#12181F!important;color:#EDE8DD}
+html[data-theme="dark"] .card,html[data-theme="dark"] [class*="-card"]{background:#1C242E;border-color:#2C3742}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#1C242E;color:#EDE8DD}
+html[data-theme="dark"] .chip,html[data-theme="dark"] .pill,html[data-theme="dark"] .rate-chips a{background:#1C242E;color:#EDE8DD}
+
+@media (max-width:760px){
+  h1{font-size:clamp(1.7rem,7vw,2.3rem)}
+  .btn{min-height:50px;width:auto}
+  body{overflow-x:hidden}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
