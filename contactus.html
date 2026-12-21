@@ -293,7 +293,9 @@
   {"@type":"Question","name":"How do I confirm the current daily rates?","acceptedAnswer":{"@type":"Answer","text":"Building material prices fluctuate with market trends. Simply click our WhatsApp button for the exact up-to-the-minute rate per dumper."}}
   ]}
   </script>
-<link rel="stylesheet" href="/copper-luxe.css">
+
+
+<link rel="stylesheet" href="/navy-copper.css">
 </head>
 
 <body>
@@ -306,9 +308,9 @@
     </div>
   </div>
 
-  <header class="site-header">
+  <div class="nc-topbar"><span><b>K-Block, Gulberg Green, Islamabad</b></span><span>24/7 Service</span><span>Timely Delivery — Islamabad &amp; Rawalpindi</span><span>Since 2006</span></div><header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="/" aria-label="Al-Sayed Building Materials home">
+      <a class="brand" href="/index.html" aria-label="Al-Sayed Building Materials home">
         <img src="/logo.png" alt="Al-Sayed Building Materials logo" width="46" height="46">
         <span>
           <span class="brand-name">AL-SAYED BUILDING MATERIALS</span>
@@ -316,7 +318,7 @@
         </span>
       </a>
       <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-        <a href="/">Home</a>
+        <a href="/index.html">Home</a>
         <details class="materials-dropdown">
           <summary>Materials</summary>
           <div class="materials-menu">
@@ -332,13 +334,13 @@
         <a href="/projects.html">Projects</a>
         <a href="/about.html">About</a>
         <a href="/blog/">Blog</a>
-        <a href="/#areas">Locations</a>
+        <a href="#areas">Locations</a>
         <a href="/contactus.html" class="active" aria-current="page">Contact</a>
       </nav>
       <a class="header-cta" href="#quote">Get a Building Material Quote<span aria-hidden="true">↗</span></a>
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-controls="mainNav" aria-expanded="false">☰</button>
     </div>
-  </header>
+  <form class="nc-search" role="search" aria-label="Search building materials"><input type="search" placeholder="Search materials: Bricks, Cement, Sand, Crush..." aria-label="Search materials" autocomplete="off"><div class="nc-results" role="listbox"></div></form></header>
 
   <main>
     <!-- HERO: H1 + one supporting line + star rating + two buttons, over the real yard photo -->
@@ -474,7 +476,7 @@
       <div class="footer-grid">
         <div><div class="footer-brand">AL-SAYED BUILDING MATERIALS</div><p>Building material supplier serving Islamabad, Rawalpindi and surrounding areas.</p><p>Bricks, cement, construction sand and stone crush for residential and commercial construction requirements.</p><p>K-Block, Gulberg Greens, Islamabad, Pakistan</p><p><a href="tel:+923109871812">+92 310 9871812</a></p></div>
         <div><h3>Our Materials</h3><ul><li><a href="/bricks.html">Bricks Supplier</a></li><li><a href="/cement.html">Cement Supplier</a></li><li><a href="/sand.html">Construction Sand</a></li><li><a href="/crush.html">Stone Crush</a></li><li><a href="/generalsupply.html">General Supply</a></li><li><a href="/steel.html">Steel</a></li><li><a href="/marble.html">Marble</a></li></ul></div>
-        <div><h3>Explore Building Materials</h3><ul><li><a href="/">Home</a></li><li><a href="/about.html">About Us</a></li><li><a href="/projects.html">Projects</a></li><li><a href="/blog/">Building Materials Blog</a></li><li><a href="/contactus.html">Contact Us</a></li><li><a href="#quote">Get a Building Material Quote</a></li></ul></div>
+        <div><h3>Explore Building Materials</h3><ul><li><a href="/index.html">Home</a></li><li><a href="/about.html">About Us</a></li><li><a href="/projects.html">Projects</a></li><li><a href="/blog/">Building Materials Blog</a></li><li><a href="/contactus.html">Contact Us</a></li><li><a href="#quote">Get a Building Material Quote</a></li></ul></div>
       </div>
       <div class="footer-share"><button class="share-button" type="button" data-share-page>↗ Share Al-Sayed Website</button></div>
       <div class="footer-bottom">© 2026 Al-Sayed Building Materials Suppliers, Islamabad. All rights reserved.</div>
@@ -552,5 +554,6 @@
     /* close the Materials dropdown when clicking elsewhere */
     document.addEventListener("click",e=>{const d=document.querySelector(".materials-dropdown[open]");if(d&&!d.contains(e.target))d.removeAttribute("open")});
   </script>
+<script src="/navy-copper.js" data-base="" defer></script>
 </body>
 </html>
