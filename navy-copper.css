@@ -344,3 +344,35 @@ html[data-theme="dark"] .nc-results,html.dark-mode .nc-results{background:#16263
 html[data-theme="dark"] .nc-results a,html.dark-mode .nc-results a{color:#F4EFE4!important;border-bottom-color:#2A3F55}
 html[data-theme="dark"] .nc-results small,html.dark-mode .nc-results small{color:#B7C5D1!important}
 html[data-theme="dark"] .nc-results a:hover,html.dark-mode .nc-results a:hover{background:#1D3A52!important;color:#D99562!important}
+/* ============================================================
+   contrast-fix2 (2026-12-21) — append to END of navy-copper.css
+   Fixes, in light + all three night-mode mechanisms
+   (html[data-theme="dark"], html.dark-mode, body.dark):
+   1. "Why Choose Al-Sayed Building Materials?" (.ref-why .nc-card):
+      generic light-card rules [class*="-card"] h3/p (navy/grey
+      !important, later in file, equal specificity) were overriding
+      the white/light text intended for the navy section, while the
+      card background stayed translucent-dark via the more specific
+      .ref-why .nc-card rule -> dark text on dark card.
+   2. Google review cards: the bare `footer` selector in the site-
+      footer rule painted each .review-card <footer> Midnight Navy,
+      while .review-author (#172331) / .review-source (#42505E)
+      stayed dark -> attribution invisible. Footer goes transparent
+      so attribution sits on the white (light) / #162636 (dark) card.
+      Also adds the missing dark-mode .review-author colour.
+   Palette unchanged: Midnight Navy #172331, Luxury Copper #C87943,
+   Warm Champagne #D99562, Ivory Mist #F4F1EB, white cards,
+   WhatsApp Green #25D366. Typography unchanged.
+   ============================================================ */
+.ref-why .nc-card{background:rgba(255,255,255,.06)!important;border-color:rgba(217,149,98,.35)!important;color:#E8EDF2!important}
+.ref-why .nc-card h3{color:#FFFFFF!important}
+.ref-why .nc-card p{color:#E8EDF2!important}
+.review-card footer{background:transparent!important;color:#24313A!important}
+.review-card .review-author{color:#172331!important}
+.review-card .review-source{color:#42505E!important}
+html[data-theme="dark"] .ref-why .nc-card,html.dark-mode .ref-why .nc-card,body.dark .ref-why .nc-card{background:#162636!important;border-color:rgba(217,149,98,.35)!important;color:#E8EDF2!important}
+html[data-theme="dark"] .ref-why .nc-card h3,html.dark-mode .ref-why .nc-card h3,body.dark .ref-why .nc-card h3{color:#FFFFFF!important}
+html[data-theme="dark"] .ref-why .nc-card p,html.dark-mode .ref-why .nc-card p,body.dark .ref-why .nc-card p{color:#E8EDF2!important}
+html[data-theme="dark"] .review-card footer,html.dark-mode .review-card footer,body.dark .review-card footer{background:transparent!important;color:#E8EDF2!important}
+html[data-theme="dark"] .review-card .review-author,html.dark-mode .review-card .review-author,body.dark .review-card .review-author{color:#F4EFE4!important}
+html[data-theme="dark"] .review-card .review-source,html.dark-mode .review-card .review-source,body.dark .review-card .review-source{color:#B7C5D1!important}
